@@ -211,6 +211,18 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
     <div class="petit adj-note" id="adj-etat"></div>
   </div>
 
+  <!-- 2 bis. Quota de devoirs -->
+  <div class="carte" id="carte-dev">
+    <h2>Devoirs autorisés par jour</h2>
+    <div class="stepper">
+      <button type="button" id="d-moins" aria-label="Retirer 5 minutes">&minus;</button>
+      <div class="val" id="dev-val" aria-live="polite">...</div>
+      <button type="button" id="d-plus" aria-label="Ajouter 5 minutes">+</button>
+    </div>
+    <div class="petit adj-note" id="dev-note"></div>
+    <div class="petit adj-note" id="dev-etat"></div>
+  </div>
+
   <!-- 3. Bloquer -->
   <div class="carte">
     <div id="bloc-carte" class="cache"></div>
@@ -294,7 +306,7 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
 (function(){
   "use strict";
 
-  var VERSION_PAGE = "2026-11-28.1";   // doit être identique au contenu de version-page.txt
+  var VERSION_PAGE = "2026-11-28.2";   // doit être identique au contenu de version-page.txt
   var CLE_STOCK = "gaspard-telecommande";
   var SITES_DEFAUT = "inversonslescm1.wordpress.com\nlinstit.com\nlogicieleducatif.fr\nsoutien67.fr\npadlet.com\ndocs.google.com/forms\ndrive.google.com\nles-fondamentaux.fr\nrunmarco.allcancode.com\necoledirecte.com";
   var PAS = 5;                 // pas du compteur d'ajustement (minutes)
@@ -544,6 +556,63 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
     $("adj-raison").textContent = pl.ok ? "" : pl.raison;
     $("adj-etat").textContent = adj.etat;
   }
+  // ---------- quota de devoirs (carte « Devoirs autorisés par jour »), même mécanisme que le compteur de loisirs
+  var dev = {val:null, base:null, timer:null, envoi:false, etat:"", tEtat:null};
+  function afficherDev(){
+    if (!donnees) return;
+    var carte = $("carte-dev");
+    if (donnees.devMax === null){ carte.classList.add("cache"); return; }
+    carte.classList.remove("cache");
+    if (dev.val === null || (dev.timer === null && !dev.envoi)){ dev.val = donnees.devMax; dev.base = donnees.devMax; }
+    $("dev-val").textContent = dur(dev.val);
+    $("d-moins").disabled = dev.val <= 0;
+    $("d-plus").disabled = dev.val >= 180;
+    $("dev-note").textContent = "Utilisé aujourd'hui : " + donnees.devoirsMin + " min";
+    $("dev-etat").textContent = dev.etat;
+  }
+  function etatDev(txt, dureeMs){
+    dev.etat = txt;
+    clearTimeout(dev.tEtat);
+    if (dureeMs) dev.tEtat = setTimeout(function(){ dev.etat = ""; $("dev-etat").textContent = ""; }, dureeMs);
+    $("dev-etat").textContent = txt;
+  }
+  function ajusterDev(sens){
+    if (!cfg || !donnees || donnees.devMax === null) return;
+    if (dev.val === null) afficherDev();
+    var cible = Math.max(0, Math.min(180, dev.val + sens * PAS));
+    if (cible === dev.val) return;
+    dev.val = cible;
+    etatDev("envoi…");
+    clearTimeout(dev.timer);
+    dev.timer = setTimeout(envoyerDev, 800);
+    afficherDev();
+  }
+  function envoyerDev(){
+    dev.timer = null;
+    if (!donnees) return;
+    var v = dev.val;
+    if (v === dev.base){ etatDev(""); afficherDev(); return; }
+    dev.envoi = true;
+    sql([
+      ["UPDATE regles SET minutes_devoirs_max=?, maj_le=? WHERE id=1", [v, isoNow()]],
+      ["INSERT INTO journal(qui, quoi, quand) VALUES(?, ?, ?)", [cfg.who, "Quota de devoirs " + v + " min", isoNow()]]
+    ]).then(function(){
+      dev.envoi = false;
+      dev.base = v;
+      donnees.devMax = v;
+      etatDev("Envoyé, effet sur le PC sous 20 s", 15000);
+      afficher();
+      enCours = false;
+      return charger();
+    }).catch(function(err){
+      dev.envoi = false;
+      clearTimeout(dev.timer); dev.timer = null;
+      dev.val = dev.base;
+      etatDev("Pas envoyé (" + messageErreur(err) + "). Valeur remise à " + dur(dev.base) + ".");
+      afficherDev();
+      message("Échec : " + messageErreur(err));
+    });
+  }
   function etatAdj(txt, dureeMs){
     adj.etat = txt;
     clearTimeout(adj.tEtat);
@@ -622,6 +691,7 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
 
     // 2. ajustement
     afficherAdj();
+    afficherDev();
 
     // 3. blocage
     $("b-bloquer").classList.toggle("cache", donnees.bloque);
@@ -1139,6 +1209,8 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
     $("b-photo").onclick = voirEcran;
     $("b-moins").onclick = function(){ ajuster(-1); };
     $("b-plus").onclick = function(){ ajuster(1); };
+    $("d-moins").onclick = function(){ ajusterDev(-1); };
+    $("d-plus").onclick = function(){ ajusterDev(1); };
     $("photo-img").onclick = function(){ this.classList.toggle("agrandi"); };
     setInterval(function(){ if (!document.hidden) afficherAppli(); }, 5000);
     // Photo de la minute : on ne regarde que le MAX(quand), l'image n'est téléchargée que si elle a changé ; rien quand la page est cachée
