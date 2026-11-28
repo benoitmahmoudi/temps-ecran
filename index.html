@@ -190,7 +190,7 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
       <div class="etiq">Devoirs</div>
       <div class="sous">aujourd'hui</div>
       <div class="grand" id="t-devoirs">...</div>
-      <div class="sous">hors quota</div>
+      <div class="sous" id="t-devoirs-sur">hors quota</div>
     </div>
   </div>
   <div class="carte etat">
@@ -264,7 +264,9 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
       <input id="r-bm" type="text" inputmode="numeric" autocapitalize="off">
       <label for="r-bj">Jours de bonus maximum par semaine (lundi au dimanche)</label>
       <input id="r-bj" type="text" inputmode="numeric" autocapitalize="off">
-      <label for="r-sd">Sites de devoirs (un par ligne). Le temps passé dessus ne compte pas dans le quota, et reste permis quand le quota est fini.</label>
+      <label for="r-md">Quota de devoirs par jour (minutes, 0 à 180). Au-delà, le site de devoirs compte comme les loisirs.</label>
+      <input id="r-md" type="text" inputmode="numeric" autocapitalize="off">
+      <label for="r-sd">Sites de devoirs (un par ligne). Le temps passé dessus ne compte pas dans le quota de loisirs tant que le quota de devoirs n'est pas atteint.</label>
       <textarea id="r-sd" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
       <div class="rang"><button type="button" id="b-regl" class="second">Enregistrer</button></div>
     </details>
@@ -292,7 +294,7 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
 (function(){
   "use strict";
 
-  var VERSION_PAGE = "2026-11-22.1";   // doit être identique au contenu de version-page.txt
+  var VERSION_PAGE = "2026-11-28.1";   // doit être identique au contenu de version-page.txt
   var CLE_STOCK = "gaspard-telecommande";
   var SITES_DEFAUT = "inversonslescm1.wordpress.com\nlinstit.com\nlogicieleducatif.fr\nsoutien67.fr\npadlet.com\ndocs.google.com/forms\ndrive.google.com\nles-fondamentaux.fr\nrunmarco.allcancode.com\necoledirecte.com";
   var PAS = 5;                 // pas du compteur d'ajustement (minutes)
@@ -461,7 +463,8 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
       // Nouveautés 1.5, optionnelles : la page marche aussi sur une base pas encore migrée
       ["SELECT date, minutes_devoirs FROM jours ORDER BY date DESC LIMIT 14", [], true],
       ["SELECT url, devoirs FROM pc WHERE id=1", [], true],
-      ["SELECT sites_devoirs FROM regles WHERE id=1", [], true]
+      ["SELECT sites_devoirs FROM regles WHERE id=1", [], true],
+      ["SELECT minutes_devoirs_max FROM regles WHERE id=1", [], true]   // nouveauté 1.9, optionnelle
     ]).then(function(res){
       var r = res[0][0] || [];
       var e = res[1][0] || [];
@@ -485,6 +488,11 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
       };
       var jr0 = jours[cleJour(new Date())];
       donnees.devoirsMin = jr0 ? jr0.dev : 0;
+      // quota de devoirs : null = colonne absente (base pas encore migrée), sinon 30 par défaut
+      if (res[8] && res[8][0]){
+        var md = parseInt(res[8][0][0], 10);
+        donnees.devMax = isNaN(md) ? 30 : Math.max(0, Math.min(180, md));
+      } else donnees.devMax = null;
       if (res[6] && res[6][0]){
         donnees.pc.url = res[6][0][0] || "";
         donnees.pc.devoirs = parseInt(res[6][0][1],10) === 1;
@@ -600,6 +608,7 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
     $("utilise").textContent = jr.minutes + " / " + total + " min utilisées";
     $("tuile-loisirs").className = "tuile " + (reste <= 0 ? "fini" : (reste < 5 ? "alerte" : "ok"));
     $("t-devoirs").textContent = dur(donnees.devoirsMin);
+    $("t-devoirs-sur").textContent = donnees.devMax === null ? "hors quota" : "sur " + donnees.devMax + " min";
     $("qui-moi").textContent = cfg && cfg.who ? cfg.who : "";
 
     // état du PC
@@ -630,6 +639,8 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
       $("r-qw").value = fmtSaisie(donnees.regles.qw);
       $("r-bm").value = String(donnees.regles.bm);
       $("r-bj").value = String(donnees.regles.bj);
+      $("r-md").value = donnees.devMax === null ? "" : String(donnees.devMax);
+      $("r-md").disabled = donnees.devMax === null;
       $("r-sd").value = donnees.sites === null ? "" : donnees.sites;
       $("r-sd").disabled = donnees.sites === null;
     }
@@ -978,6 +989,15 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
     if (isNaN(bj) || bj < 0 || bj > 7){ message("Jours de bonus : un nombre de 0 à 7."); return; }
     var stmts = [["UPDATE regles SET quota_semaine_min=?, quota_weekend_min=?, bonus_max_jour_min=?, bonus_jours_max_semaine=?, maj_le=? WHERE id=1", [qs, qw, bm, bj, isoNow()]]];
     var texte = "Réglages modifiés";
+    // Quota de devoirs : 0 à 180 minutes. Écrit seulement s'il a changé (colonne absente = champ désactivé).
+    if (donnees && donnees.devMax !== null){
+      var md = parseDuree($("r-md").value);
+      if (md === null || md < 0 || md > 180){ message("Quota de devoirs : un nombre de 0 à 180 minutes."); return; }
+      if (md !== donnees.devMax){
+        stmts.push(["UPDATE regles SET minutes_devoirs_max=?, maj_le=? WHERE id=1", [md, isoNow()]]);
+        texte += " (quota de devoirs " + md + " min)";
+      }
+    }
     // Sites de devoirs : une ligne par site, lignes vides ignorées. Écrit seulement si la liste a changé.
     if (donnees && donnees.sites !== null){
       var sites = normaliserSites($("r-sd").value);
@@ -1048,6 +1068,8 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
       } else if (/^INSERT INTO journal/.test(q)){ E.journal.unshift([a[0], a[1], a[2]]); out.push([]); }
       else if (/^UPDATE etat SET bloque=1/.test(q)){ E.bloque = 1; E.bloquePar = a[0]; E.bloqueLe = a[1]; out.push([]); }
       else if (/^UPDATE etat SET bloque=0/.test(q)){ E.bloque = 0; out.push([]); }
+      else if (/^UPDATE regles SET minutes_devoirs_max/.test(q)){ E.devMax = a[0]; out.push([]); }
+      else if (/SELECT minutes_devoirs_max FROM regles/.test(q)) out.push([[E.devMax === undefined ? 30 : E.devMax]]);
       else if (/FROM regles WHERE id=1/.test(q) && /sites_devoirs/.test(q)) out.push([["padlet.com\nlinstit.com\necoledirecte.com"]]);
       else if (/FROM regles WHERE id=1/.test(q)) out.push([E.regles.slice()]);
       else if (/FROM etat/.test(q)) out.push([[E.bloque, E.bloquePar || null, E.bloqueLe || null]]);
