@@ -15,142 +15,179 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
-/* Tableau de bord sobre : papier chaud, encre, un seul chiffre par idée. Les gros chiffres sont en police arrondie du téléphone. */
+/* Look de l'appli Temps d'écran (v2) : vert sapin, crème, corail, jaune. Mobile d'abord. Georgia pour les chiffres et les titres. */
 :root{
-  --fond:#f3efe6; --carte:#fffdf8; --texte:#1c1a16; --doux:#6b665c; --ligne:#e4ddcc;
-  --vert:#1c7a45; --vert-f:#e0f1e6; --rouge:#c3302a; --rouge-f:#fbe5e1; --orange:#b3600a; --orange-f:#fdecd0;
-  --bleu:#27479a; --bleu-f:#e6ebf8;
-  --chiffres:ui-rounded,"SF Pro Rounded","Avenir Next Rounded","Nunito","Segoe UI",system-ui,sans-serif;
+  --fond:#fbf7f0; --carte:#ffffff; --texte:#1f2a2e; --doux:#56646a; --ligne:#e6dfd2; --champ:#b9b2a3;
+  --vert:#0f6e5c; --vert-d:#0a5446; --vert-f:#e1f0eb; --menthe:#b9d8cf;
+  --corail:#e8735a; --rouge:#b8432c; --rouge-f:#fbe4de;
+  --jaune:#f0a82e; --orange:#8a5a00; --orange-f:#fdf0d6;
+  --bleu:#0f6e5c; --bleu-f:#e1f0eb;
+  --sur-vert:#ffffff; --ombre:0 18px 40px -28px rgba(31,42,46,.35);
+  --serif:Georgia,"Times New Roman",serif;
+  --chiffres:Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --fond:#14130f; --carte:#1d1b16; --texte:#f2eee4; --doux:#a29b8c; --ligne:#302d25;
-    --vert:#5fd08f; --vert-f:#15301f; --rouge:#ff8378; --rouge-f:#3b1c19; --orange:#ffb454; --orange-f:#3b2a0f;
-    --bleu:#8fabff; --bleu-f:#1b2442;
+    --fond:#101a1b; --carte:#1a2527; --texte:#f1ede4; --doux:#a9b5b8; --ligne:#2d3b3e; --champ:#4a5a5d;
+    --vert:#5fc7ad; --vert-d:#a6e3d3; --vert-f:#193530; --menthe:#2c4d46;
+    --corail:#e8735a; --rouge:#ff9c88; --rouge-f:#3b211c;
+    --jaune:#f0a82e; --orange:#f2bd55; --orange-f:#3a2d12;
+    --bleu:#5fc7ad; --bleu-f:#193530;
+    --sur-vert:#0b1a17; --ombre:0 18px 40px -28px rgba(0,0,0,.6);
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--fond);color:var(--texte);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.4}
-body{padding:max(14px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom)) 14px}
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45}
+body{padding:max(16px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom)) 16px;-webkit-text-size-adjust:100%}
 main{max-width:430px;margin:0 auto}
-h1{font-size:22px;margin:2px 0 12px;font-weight:700;letter-spacing:-.01em}
-h2{font-size:13px;margin:0 0 10px;color:var(--doux);font-weight:700;text-transform:uppercase;letter-spacing:.07em}
-.entete{display:flex;align-items:baseline;justify-content:space-between}
-.carte{background:var(--carte);border:1px solid var(--ligne);border-radius:18px;padding:16px;margin-bottom:12px}
+svg{flex:none}
+h1{font-family:var(--serif);font-size:26px;line-height:1.15;margin:2px 0 14px;font-weight:700;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:19px;line-height:1.2;margin:0 0 10px;color:var(--texte);font-weight:700;letter-spacing:-.01em}
+.entete{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.entete .petit{font-weight:700;color:var(--vert-d);font-size:15px}
+.carte{background:var(--carte);border:1px solid var(--ligne);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--ombre)}
 .cache{display:none !important}
 .centre{text-align:center}
 .petit{font-size:13px;color:var(--doux)}
 button,input,select{font:inherit;color:inherit}
-button{min-height:48px;min-width:48px;border:1px solid var(--ligne);background:var(--carte);border-radius:14px;padding:0 14px;font-weight:650;cursor:pointer}
-button:active{transform:scale(.98)}
+button{min-height:48px;min-width:48px;border:1.5px solid var(--ligne);background:var(--carte);border-radius:999px;padding:0 18px;font-weight:700;cursor:pointer;transition:transform .15s,background .2s}
+button:active{transform:scale(.97)}
 button:disabled{opacity:.38}
-.rang{display:flex;gap:10px;margin-top:10px}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px;border-radius:12px}
+button:focus-visible{border-radius:999px}
+.rang{display:flex;gap:10px;margin-top:12px}
 .rang > button{flex:1}
-.second{background:var(--bleu-f);border-color:transparent;color:var(--bleu)}
-input[type=text],input[type=password],input[type=time],input[type=url]{width:100%;min-height:48px;border:1px solid var(--ligne);border-radius:12px;padding:0 12px;background:var(--fond)}
-label{display:block;font-size:14px;color:var(--doux);margin:12px 0 4px}
-textarea{width:100%;min-height:150px;border:1px solid var(--ligne);border-radius:12px;padding:10px 12px;background:var(--fond);resize:vertical;font:inherit;font-size:15px;line-height:1.4}
+.rang > button svg{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+.second{background:var(--vert-f);border-color:transparent;color:var(--vert-d)}
+input[type=text],input[type=password],input[type=time],input[type=url]{width:100%;min-height:50px;border:1.5px solid var(--champ);border-radius:14px;padding:0 14px;background:var(--carte)}
+label{display:block;font-size:14px;font-weight:600;color:var(--doux);margin:14px 0 5px}
+textarea{width:100%;min-height:150px;border:1.5px solid var(--champ);border-radius:14px;padding:10px 14px;background:var(--carte);resize:vertical;font:inherit;font-size:15px;line-height:1.4}
 
-#demo-bandeau{background:var(--orange-f);color:var(--orange);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:650;margin-bottom:12px;text-align:center}
+#demo-bandeau{background:var(--orange-f);color:var(--orange);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;margin-bottom:14px;text-align:center}
 
-/* 1. Deux compteurs */
-.tuiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.tuile{--bande:var(--bleu);background:var(--carte);border:1px solid var(--ligne);box-shadow:inset 0 6px 0 var(--bande);border-radius:18px;padding:16px 10px 14px;text-align:center}
-.tuile.devoirs{--bande:var(--vert)}
-.tuile.ok{--bande:var(--bleu)}
-.tuile.alerte{--bande:var(--orange)}
-.tuile.fini{--bande:var(--rouge)}
-.etiq{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
-.grand{font-family:var(--chiffres);font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:4px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 1. Grand anneau « temps restant » */
+.enfant{position:relative;overflow:hidden;border-radius:28px;padding:20px 18px 18px}
+.enfant::before{content:"";position:absolute;right:-20px;top:-20px;width:86px;height:86px;border-radius:50%;background:var(--jaune);opacity:.22;pointer-events:none}
+.enfant .tete{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+.enfant .surtitre{font-size:13px;font-weight:600;color:var(--doux);margin:0}
+.enfant .prenom{font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.1;margin:2px 0 0;letter-spacing:-.01em}
+.pc{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13px;background:var(--fond);border:1px solid var(--ligne);border-radius:999px;padding:5px 12px;margin-right:34px;white-space:nowrap}
+.point{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--doux);flex:none}
+.point.on{background:var(--vert);box-shadow:0 0 0 4px var(--vert-f)}
+.tuile{--arc:var(--vert);margin:6px 0 4px;text-align:center}
+.tuile.ok{--arc:var(--vert)}
+.tuile.alerte{--arc:var(--jaune)}
+.tuile.fini{--arc:var(--corail)}
+.anneau{position:relative;width:216px;max-width:78%;margin:0 auto}
+.anneau svg{display:block;width:100%;height:auto}
+.anneau .piste{fill:none;stroke:var(--vert-f);stroke-width:16}
+.anneau .arc{fill:none;stroke:var(--arc);stroke-width:16;stroke-linecap:round;transition:stroke-dasharray .6s}
+.anneau .centre-texte{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.grand{font-family:var(--chiffres);font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--vert)}
 .tuile.alerte .grand{color:var(--orange)}
 .tuile.fini .grand{color:var(--rouge)}
-.tuile.devoirs .grand{color:var(--vert)}
-.sous{font-size:14px;color:var(--doux)}
+.etiq{font-size:13px;color:var(--doux);margin-top:2px}
+.sous{font-size:14px;color:var(--doux);margin-top:8px}
+.devoirs-tuile{display:flex;align-items:center;gap:12px;background:var(--orange-f);border-radius:20px;padding:11px 16px;margin-top:14px}
+.devoirs-tuile svg{width:34px;height:34px}
+.devoirs-tuile .dt{font-size:13px;font-weight:700;color:var(--orange)}
+.devoirs-tuile .dv{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.15;color:var(--texte)}
+.devoirs-tuile .dv #t-devoirs{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--texte)}
+.devoirs-tuile .dv span{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:var(--doux)}
 
-/* ligne d'état */
-.etat{padding:12px 16px}
-.pc{display:flex;align-items:center;gap:8px;font-weight:650}
-.point{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--doux);flex:none}
-.point.on{background:var(--vert);box-shadow:0 0 0 4px var(--vert-f)}
-.appli{margin-top:10px;padding-top:10px;border-top:1px solid var(--ligne);font-size:16px}
-.appli .nom{font-weight:750}
+/* état du PC et appli en cours */
+.appli{margin-top:14px;padding:11px 14px;background:var(--fond);border:1px solid var(--ligne);border-radius:14px;font-size:15px}
+.appli .nom{font-weight:800}
 .appli .titre{font-size:13px;color:var(--doux);margin-top:2px;word-break:break-word}
+.appli.alerte{background:var(--rouge-f);border-color:transparent}
 .appli.alerte .nom{color:var(--rouge)}
-.appli.devoirs .nom{color:var(--vert)}
-.badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--vert-f);color:var(--vert);font-size:12px;font-weight:800;vertical-align:middle}
+.appli.devoirs .nom{color:var(--vert-d)}
+.badge{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--vert-f);color:var(--vert-d);font-size:12px;font-weight:800;vertical-align:middle}
 
-/* 2. Compteur d'ajustement */
-.stepper{display:flex;align-items:center;gap:10px}
-.stepper button{width:76px;height:76px;border-radius:22px;font-family:var(--chiffres);font-size:40px;font-weight:700;line-height:1;padding:0;flex:none;background:var(--bleu-f);border-color:transparent;color:var(--bleu)}
-.stepper .val{flex:1;text-align:center;font-family:var(--chiffres);font-size:40px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.adj-note{text-align:center;margin-top:8px}
-#adj-raison{color:var(--orange);font-weight:650}
-.adj-note:empty{display:none}
+/* 2. Cartes de réglage rapide (− et +) */
+.reg{display:flex;align-items:center;gap:10px;background:var(--fond);border:1px solid var(--ligne);border-radius:18px;padding:10px 10px 10px 16px}
+.reg .t{flex:1;min-width:0}
+.reg .lib{font-size:13px;font-weight:700;color:var(--doux);line-height:1.25;margin:0}
+.reg .val{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--vert);line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reg .note{font-size:12px;color:var(--doux);text-align:left;margin:0}
+.reg .note:empty{display:none}
+#adj-raison{color:var(--orange);font-weight:700}
+.pas-btns{display:flex;gap:8px;flex:none}
+.pas-btns button{width:62px;min-width:62px;height:46px;min-height:46px;padding:0;display:grid;place-items:center;border-radius:23px;border:0}
+.pas-btns button svg{width:22px;height:22px}
+.moins{background:var(--vert-f);color:var(--vert-d)}
+.plus{background:var(--vert);color:var(--sur-vert)}
+.reglages-rapides{display:flex;flex-direction:column;gap:10px}
 
 /* 3. Bloquer */
-.gros-btn{width:100%;min-height:60px;font-size:19px;color:#fff;border:0}
-.bloquer{background:var(--rouge)}
-.debloquer{background:var(--vert)}
-@media (prefers-color-scheme: dark){ .bloquer,.debloquer{color:#14130f} }
-#bloc-carte{background:var(--rouge-f);color:var(--rouge);border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:10px;text-align:center}
+.gros-btn{width:100%;min-height:56px;font-size:17px;font-weight:800;color:#fff;border:0;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;line-height:1.2}
+.gros-btn svg{width:22px;height:22px}
+.bloquer{background:var(--corail)}
+.debloquer{background:var(--vert);color:var(--sur-vert)}
+#bloc-carte{background:var(--rouge-f);color:var(--rouge);border-radius:999px;padding:10px 16px;font-weight:800;margin:0 0 12px;text-align:center}
 
 /* 4. Voir l'écran */
-#photo-img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--ligne);cursor:zoom-in;background:#000}
-#photo-img.agrandi{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border:0;border-radius:0;z-index:20;cursor:zoom-out}
-#photo-heure{font-size:14px;color:var(--doux);text-align:center;margin-top:6px}
-#photo-etat{font-size:14px;color:var(--doux);text-align:center;margin-top:4px;min-height:1.2em}
+.vitrine{background:var(--vert-f);border-radius:18px;padding:8px}
+.vitrine:has(#photo-img.cache){display:none}
+#photo-img{display:block;width:100%;height:auto;border-radius:12px;background:#0d1b1c;cursor:zoom-in}
+#photo-img.agrandi{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#05100f;border:0;border-radius:0;z-index:50;cursor:zoom-out}
+#photo-heure{font-size:15px;color:var(--texte);font-weight:700;text-align:center;margin-top:10px}
+#photo-heure:empty{display:none}
+#photo-etat{font-size:14px;color:var(--doux);text-align:center;margin:6px 4px 4px;min-height:1.2em}
 
 /* 5. Ce qu'il a fait */
-details summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}
+details summary{min-height:44px;display:flex;align-items:center;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:-.01em;cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
-details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
+details summary::after{content:"\25BE";margin-left:auto;color:var(--doux);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+details[open] summary{margin-bottom:6px}
 .sess{border-top:1px solid var(--ligne)}
 .sess:first-child{border-top:0}
 .sess > button{display:block;width:100%;min-height:56px;text-align:left;border:0;border-radius:0;background:transparent;padding:10px 2px;font-weight:500}
-.sess .s1{font-weight:650}
+.sess .s1{font-weight:800}
 .sess .s2{font-size:14px;color:var(--doux);margin-top:2px}
 .sess.ouverte > button .s1::after{content:" \25B4";color:var(--doux)}
 .sess:not(.ouverte) > button .s1::after{content:" \25BE";color:var(--doux)}
-.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
-.vign{position:relative;padding:0;min-height:0;min-width:0;aspect-ratio:16/10;overflow:hidden;border-radius:10px;border:1px solid var(--ligne);background:#000}
+.grille{display:flex;gap:8px;overflow-x:auto;margin:4px -4px 10px;padding:2px 4px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.vign{position:relative;flex:none;width:132px;min-width:132px;min-height:0;padding:0;aspect-ratio:16/10;overflow:hidden;border-radius:12px;border:2px solid transparent;background:#0d1b1c;scroll-snap-align:start}
 .vign img{display:block;width:100%;height:100%;object-fit:cover}
-.vign .h,.vign .a{position:absolute;left:0;right:0;padding:2px 5px;font-size:11px;font-weight:650;color:#fff;background:rgba(0,0,0,.55);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vign .h,.vign .a{position:absolute;left:0;right:0;padding:2px 6px;font-size:11px;font-weight:800;color:#fff;background:rgba(5,16,15,.6);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vign .h{top:0}
 .vign .a{bottom:0}
-.vign .dv{position:absolute;top:2px;right:3px;padding:0 6px;border-radius:999px;background:var(--vert);color:#10151a;font-size:10px;font-weight:800}
-#visu{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;touch-action:pan-y}
-#visu .haut{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 8px;color:#fff;font-size:15px}
+.vign .dv{position:absolute;top:22px;right:4px;padding:1px 7px;border-radius:999px;background:var(--jaune);color:#3a2d12;font-size:10px;font-weight:800}
+#visu{position:fixed;inset:0;z-index:30;background:#05100f;color:#fff;display:flex;flex-direction:column;touch-action:pan-y}
+#visu .haut{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 8px;font-size:15px}
 #visu .haut .leg2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#visu .haut .dv{padding:1px 8px;border-radius:999px;background:var(--vert);color:#10151a;font-size:12px;font-weight:800}
+#visu .haut .dv{padding:1px 9px;border-radius:999px;background:var(--jaune);color:#3a2d12;font-size:12px;font-weight:800}
 #visu img{flex:1;min-height:0;width:100%;object-fit:contain}
 #visu .bas{display:flex;gap:10px;padding:10px 12px max(14px,env(safe-area-inset-bottom))}
-#visu .bas button{flex:1;background:#222;border-color:#333;color:#fff;font-size:20px}
-#visu .titre2{padding:0 12px 4px;color:#bbb;font-size:12px;word-break:break-word;max-height:3.2em;overflow:hidden}
+#visu .bas button{flex:1;background:rgba(255,255,255,.14);border:0;color:#fff;font-size:20px}
+#visu .titre2{padding:0 12px 4px;color:#bcc8ca;font-size:12px;word-break:break-word;max-height:3.2em;overflow:hidden}
 
-/* 6. Historique */
-.legende{display:flex;gap:14px;font-size:13px;color:var(--doux);margin-bottom:8px}
-.legende i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:baseline}
-.jour{display:grid;grid-template-columns:48px 1fr auto;grid-template-rows:auto auto;gap:3px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--ligne);font-size:14px}
+/* 6. 7 derniers jours */
+.legende{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--doux);margin-bottom:8px}
+.legende i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:baseline}
+.jour{display:grid;grid-template-columns:48px 1fr auto;grid-template-rows:auto auto;gap:3px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--ligne);font-size:14px}
 .jour:first-of-type{border-top:0}
-.jour .j{grid-row:1 / span 2;color:var(--doux);font-weight:650}
-.jour .piste{height:10px;background:var(--fond);border-radius:5px;overflow:hidden}
-.jour .rempli{display:block;height:100%;border-radius:5px;background:var(--bleu)}
-.jour .rempli.plein{background:var(--orange)}
-.jour .rempli.dev{background:var(--vert)}
-.jour .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jour .j{grid-row:1 / span 2;color:var(--doux);font-weight:700}
+.jour .piste{height:10px;background:var(--vert-f);border-radius:5px;overflow:hidden}
+.jour .rempli{display:block;height:100%;border-radius:5px;background:var(--vert)}
+.jour .rempli.plein{background:var(--corail)}
+.jour .rempli.dev{background:var(--jaune)}
+.jour .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
 .jour .v2{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--doux);font-size:13px}
 
 /* 7. Journal */
 .journal{list-style:none;margin:0;padding:0;font-size:15px}
-.journal li{padding:8px 0;border-top:1px solid var(--ligne)}
+.journal li{padding:10px 0;border-top:1px solid var(--ligne)}
 .journal li:first-child{border-top:0}
-.pied{text-align:center;margin-top:18px}
-.pied a{color:var(--doux);font-size:14px;text-decoration:underline;display:inline-block;padding:14px}
-#msg{position:fixed;left:14px;right:14px;bottom:max(16px,env(safe-area-inset-bottom));max-width:402px;margin:0 auto;padding:12px 16px;border-radius:12px;background:var(--texte);color:var(--fond);font-weight:650;text-align:center;z-index:40}
+.pied{text-align:center;margin-top:16px}
+.pied a{color:var(--vert-d);font-size:14px;font-weight:700;text-decoration:underline;display:inline-block;padding:14px}
+#msg{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));max-width:398px;margin:0 auto;padding:13px 18px;border-radius:999px;background:var(--texte);color:var(--fond);font-weight:700;text-align:center;z-index:60}
 .qui{display:flex;gap:10px;margin-top:6px}
 .qui button{flex:1}
-.qui button.choisi{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.qui button.choisi{background:var(--vert);color:var(--sur-vert);border-color:var(--vert)}
+@media (prefers-reduced-motion: reduce){ .anneau .arc{transition:none} button{transition:none} }
 </style>
 </head>
 <body>
@@ -179,66 +216,72 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
   <div class="entete"><h1>Gaspard</h1><span class="petit" id="qui-moi"></span></div>
 
   <!-- 1. Compteurs et état -->
-  <div class="tuiles">
+  <div class="carte enfant">
+    <div class="tete">
+      <div><p class="surtitre">Aujourd'hui</p><p class="prenom">Loisirs</p></div>
+      <span class="pc"><span id="point" class="point"></span><span id="pc">...</span></span>
+    </div>
     <div class="tuile ok" id="tuile-loisirs">
-      <div class="etiq">Loisirs</div>
-      <div class="sous">il reste</div>
-      <div class="grand" id="reste">...</div>
+      <div class="anneau" role="img" id="anneau" aria-label="Temps de loisirs restant">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="piste" cx="100" cy="100" r="80"/><circle class="arc" id="arc" cx="100" cy="100" r="80" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 100 100)"/></svg>
+        <div class="centre-texte"><div class="grand" id="reste">...</div><div class="etiq">temps restant</div></div>
+      </div>
       <div class="sous" id="utilise">...</div>
     </div>
-    <div class="tuile devoirs" id="tuile-devoirs">
-      <div class="etiq">Devoirs</div>
-      <div class="sous">aujourd'hui</div>
-      <div class="grand" id="t-devoirs">...</div>
-      <div class="sous" id="t-devoirs-sur">hors quota</div>
+    <div class="devoirs-tuile" id="tuile-devoirs">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="3" width="22" height="28" rx="4" fill="#fff" stroke="#f0a82e" stroke-width="2.5"/><path d="M11 11h12M11 16h12M11 21h7" fill="none" stroke="#f0a82e" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <div><div class="dt">Devoirs aujourd'hui</div><div class="dv"><span id="t-devoirs">...</span> <span id="t-devoirs-sur">hors quota</span></div></div>
     </div>
-  </div>
-  <div class="carte etat">
-    <div class="pc"><span id="point" class="point"></span><span id="pc">...</span></div>
     <div id="appli" class="appli cache"></div>
   </div>
 
   <!-- 2. Ajustement du jour -->
-  <div class="carte">
-    <h2>Loisirs autorisés aujourd'hui</h2>
-    <div class="stepper">
-      <button type="button" id="b-moins" aria-label="Retirer 5 minutes">&minus;</button>
-      <div class="val" id="adj-val" aria-live="polite">...</div>
-      <button type="button" id="b-plus" aria-label="Ajouter 5 minutes">+</button>
+  <div class="carte reglages-rapides">
+    <div class="reg">
+      <div class="t">
+        <p class="lib">Loisirs autorisés aujourd'hui</p>
+        <div class="val" id="adj-val" aria-live="polite">...</div>
+        <div class="note" id="adj-normal"></div>
+        <div class="note" id="adj-raison"></div>
+        <div class="note" id="adj-etat"></div>
+      </div>
+      <div class="pas-btns">
+        <button type="button" id="b-moins" class="moins" aria-label="Retirer 5 minutes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+        <button type="button" id="b-plus" class="plus" aria-label="Ajouter 5 minutes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+      </div>
     </div>
-    <div class="petit adj-note" id="adj-normal"></div>
-    <div class="petit adj-note" id="adj-raison"></div>
-    <div class="petit adj-note" id="adj-etat"></div>
-  </div>
 
-  <!-- 2 bis. Quota de devoirs -->
-  <div class="carte" id="carte-dev">
-    <h2>Devoirs autorisés par jour</h2>
-    <div class="stepper">
-      <button type="button" id="d-moins" aria-label="Retirer 5 minutes">&minus;</button>
-      <div class="val" id="dev-val" aria-live="polite">...</div>
-      <button type="button" id="d-plus" aria-label="Ajouter 5 minutes">+</button>
+    <!-- 2 bis. Quota de devoirs -->
+    <div class="reg" id="carte-dev">
+      <div class="t">
+        <p class="lib">Devoirs autorisés par jour</p>
+        <div class="val" id="dev-val" aria-live="polite">...</div>
+        <div class="note" id="dev-note"></div>
+        <div class="note" id="dev-etat"></div>
+      </div>
+      <div class="pas-btns">
+        <button type="button" id="d-moins" class="moins" aria-label="Retirer 5 minutes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+        <button type="button" id="d-plus" class="plus" aria-label="Ajouter 5 minutes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+      </div>
     </div>
-    <div class="petit adj-note" id="dev-note"></div>
-    <div class="petit adj-note" id="dev-etat"></div>
   </div>
 
   <!-- 3. Bloquer -->
   <div class="carte">
     <div id="bloc-carte" class="cache"></div>
-    <button type="button" id="b-bloquer" class="gros-btn bloquer">Bloquer maintenant</button>
-    <button type="button" id="b-debloquer" class="gros-btn debloquer">Débloquer</button>
+    <button type="button" id="b-bloquer" class="gros-btn bloquer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Bloquer maintenant</button>
+    <button type="button" id="b-debloquer" class="gros-btn debloquer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Débloquer</button>
   </div>
 
   <!-- 4. Voir l'écran -->
   <div class="carte">
     <h2>Voir l'écran</h2>
     <div id="photo-zone">
-      <img id="photo-img" class="cache" alt="Écran de Gaspard">
+      <div class="vitrine"><img id="photo-img" class="cache" alt="Écran de Gaspard"></div>
       <div id="photo-heure"></div>
       <div id="photo-etat">Aucune photo pour l'instant</div>
     </div>
-    <div class="rang"><button type="button" id="b-photo" class="second">Voir l'écran maintenant</button></div>
+    <div class="rang"><button type="button" id="b-photo" class="second"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Voir l'écran maintenant</button></div>
   </div>
 
   <!-- 5. Ce qu'il a fait -->
@@ -254,7 +297,7 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
   <!-- 6. Historique -->
   <div class="carte">
     <h2>7 derniers jours</h2>
-    <div class="legende"><span><i style="background:var(--bleu)"></i>Loisirs / autorisé</span><span><i style="background:var(--vert)"></i>Devoirs</span></div>
+    <div class="legende"><span><i style="background:var(--vert)"></i>Loisirs / autorisé</span><span><i style="background:var(--jaune)"></i>Devoirs</span><span><i style="background:var(--corail)"></i>Quota atteint</span></div>
     <div id="histo"></div>
   </div>
 
@@ -306,7 +349,7 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
 (function(){
   "use strict";
 
-  var VERSION_PAGE = "2026-11-28.2";   // doit être identique au contenu de version-page.txt
+  var VERSION_PAGE = "2026-11-29.1";   // doit être identique au contenu de version-page.txt
   var CLE_STOCK = "gaspard-telecommande";
   var SITES_DEFAUT = "inversonslescm1.wordpress.com\nlinstit.com\nlogicieleducatif.fr\nsoutien67.fr\npadlet.com\ndocs.google.com/forms\ndrive.google.com\nles-fondamentaux.fr\nrunmarco.allcancode.com\necoledirecte.com";
   var PAS = 5;                 // pas du compteur d'ajustement (minutes)
@@ -674,8 +717,13 @@ details summary::after{content:"\25BE";margin-left:auto;color:var(--doux)}
 
     // 1. compteurs
     $("reste").textContent = dur(reste);
-    $("utilise").textContent = jr.minutes + " / " + total + " min utilisées";
+    $("utilise").textContent = jr.minutes + " min utilisées sur " + total + " min";
     $("tuile-loisirs").className = "tuile " + (reste <= 0 ? "fini" : (reste < 5 ? "alerte" : "ok"));
+    // grand anneau : part du temps qui reste (affichage seulement)
+    var pctReste = total > 0 ? Math.max(0, Math.min(100, Math.round(reste / total * 100))) : 0;
+    $("arc").setAttribute("stroke-dasharray", pctReste + " 100");
+    $("arc").style.display = pctReste > 0 ? "" : "none";
+    $("anneau").setAttribute("aria-label", (100 - pctReste) + " pour cent du temps utilisé");
     $("t-devoirs").textContent = dur(donnees.devoirsMin);
     $("t-devoirs-sur").textContent = donnees.devMax === null ? "hors quota" : "sur " + donnees.devMax + " min";
     $("qui-moi").textContent = cfg && cfg.who ? cfg.who : "";
