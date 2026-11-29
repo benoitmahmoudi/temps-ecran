@@ -187,7 +187,70 @@ details[open] summary{margin-bottom:6px}
 .qui{display:flex;gap:10px;margin-top:6px}
 .qui button{flex:1}
 .qui button.choisi{background:var(--vert);color:var(--sur-vert);border-color:var(--vert)}
-@media (prefers-reduced-motion: reduce){ .anneau .arc{transition:none} button{transition:none} }
+
+/* Deux cercles : Loisirs et Devoirs (on touche un cercle pour l'ouvrir en grand) */
+.cercles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.cercle{--arc:var(--vert);--grand:var(--vert);display:flex;flex-direction:column;align-items:center;min-width:0;height:auto;min-height:0;padding:12px 6px 10px;border-radius:22px;background:var(--fond);border:1px solid var(--ligne);font-weight:500;text-align:center}
+.cercle.dev{--arc:var(--jaune);--grand:var(--orange)}
+.cercle.alerte{--arc:var(--jaune);--grand:var(--orange)}
+.cercle.fini{--arc:var(--corail);--grand:var(--rouge)}
+.cercle .c-titre{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.1;margin-bottom:6px}
+.cercle .anneau{width:128px;max-width:100%;margin:0 auto}
+.cercle .anneau .arc{stroke:var(--arc)}
+.cercle .anneau .piste{stroke:var(--menthe);opacity:.55}
+.cercle.dev .anneau .piste{stroke:var(--orange-f);opacity:1}
+.cercle .centre-texte{text-align:center}
+.cercle .grand{font-size:26px;color:var(--grand)}
+.cercle .etiq{font-size:12px;margin-top:1px}
+.cercle .c-sous{font-size:13px;color:var(--doux);margin-top:8px;line-height:1.25;font-weight:600}
+.cercle .c-voir{font-size:12px;font-weight:800;color:var(--vert-d);margin-top:6px}
+
+/* Feuille plein écran d'un cercle */
+#feuille{position:fixed;inset:0;z-index:40;background:var(--fond);display:flex;flex-direction:column;animation:zoom .22s ease-out}
+@keyframes zoom{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+#feuille .f-haut{display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--ligne)}
+#feuille .f-haut h2{margin:0;font-size:24px}
+#feuille .f-corps{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px max(28px,env(safe-area-inset-bottom));max-width:430px;width:100%;margin:0 auto}
+.f-resume{display:flex;align-items:center;gap:16px;background:var(--carte);border:1px solid var(--ligne);border-radius:22px;padding:14px 16px;box-shadow:var(--ombre)}
+.f-resume .anneau{width:110px;margin:0;flex:none}
+.f-resume .centre-texte{text-align:center}
+.f-resume .grand{font-size:22px}
+.f-resume .etiq{font-size:11px}
+.f-resume .t1{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.2}
+.f-resume .t2{font-size:14px;color:var(--doux);margin-top:3px}
+.f-resume.ok{--arc:var(--vert);--grand:var(--vert)}
+.f-resume.dev{--arc:var(--jaune);--grand:var(--orange)}
+.f-resume.alerte{--arc:var(--jaune);--grand:var(--orange)}
+.f-resume.fini{--arc:var(--corail);--grand:var(--rouge)}
+.f-resume .anneau .arc{stroke:var(--arc)}
+.f-resume .grand{color:var(--grand)}
+.f-aide{margin:14px 4px 6px}
+.lig{display:block;width:100%;min-height:62px;height:auto;text-align:left;border:0;border-top:1px solid var(--ligne);border-radius:0;background:transparent;padding:10px 4px;font-weight:500}
+.lig:first-child{border-top:0}
+.lig .l1{display:flex;align-items:center;gap:8px}
+.lig .nom{flex:1;min-width:0;font-weight:800;word-break:break-word}
+.lig .min{font-family:var(--serif);font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lig .l2{font-size:13px;color:var(--doux);margin-top:1px}
+.lig .barre{height:6px;border-radius:3px;background:var(--vert-f);margin-top:7px;overflow:hidden}
+.lig .barre i{display:block;height:100%;border-radius:3px;background:var(--vert)}
+.dev-liste .lig .barre i{background:var(--jaune)}
+.lig .tag{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--rouge-f);color:var(--rouge);font-size:12px;font-weight:800}
+.f-bloc{background:var(--carte);border:1px solid var(--ligne);border-radius:22px;padding:6px 14px;margin-top:10px}
+.f-sec{font-family:var(--serif);font-size:17px;font-weight:700;margin:20px 4px 2px}
+.f-vide{padding:16px 4px;color:var(--doux);font-size:15px}
+#f-menu{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end}
+.menu-fond{position:absolute;inset:0;background:rgba(5,16,15,.5)}
+.menu-carte{position:relative;background:var(--carte);border-radius:26px 26px 0 0;padding:20px 18px max(20px,env(safe-area-inset-bottom));max-width:430px;width:100%;margin:0 auto;box-shadow:0 -18px 40px -24px rgba(0,0,0,.5)}
+.menu-carte .m-nom{font-family:var(--serif);font-size:22px;font-weight:700;word-break:break-word}
+.menu-carte .m-btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.menu-carte .m-titre{font-size:13px;font-weight:700;color:var(--doux);margin:2px 0 -4px 4px}
+.menu-carte .m-btns .second{color:var(--vert-d);background:var(--vert-f);border:0}
+.menu-carte .m-btns .gros-btn{font-size:16px}
+#annul{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));max-width:398px;margin:0 auto;z-index:80;display:flex;align-items:center;gap:12px;background:var(--texte);color:var(--fond);border-radius:22px;padding:8px 8px 8px 18px;font-weight:700;line-height:1.3;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+#annul span{flex:1;min-width:0}
+#annul button{min-height:44px;background:var(--corail);color:#fff;border:0;padding:0 20px;flex:none}
+#msg{z-index:90}
+@media (prefers-reduced-motion: reduce){ .anneau .arc{transition:none} button{transition:none} #feuille{animation:none} }
 </style>
 </head>
 <body>
@@ -218,19 +281,28 @@ details[open] summary{margin-bottom:6px}
   <!-- 1. Compteurs et état -->
   <div class="carte enfant">
     <div class="tete">
-      <div><p class="surtitre">Aujourd'hui</p><p class="prenom">Loisirs</p></div>
+      <div><p class="surtitre">Ses écrans</p><p class="prenom">Aujourd'hui</p></div>
       <span class="pc"><span id="point" class="point"></span><span id="pc">...</span></span>
     </div>
-    <div class="tuile ok" id="tuile-loisirs">
-      <div class="anneau" role="img" id="anneau" aria-label="Temps de loisirs restant">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="piste" cx="100" cy="100" r="80"/><circle class="arc" id="arc" cx="100" cy="100" r="80" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 100 100)"/></svg>
-        <div class="centre-texte"><div class="grand" id="reste">...</div><div class="etiq">temps restant</div></div>
-      </div>
-      <div class="sous" id="utilise">...</div>
-    </div>
-    <div class="devoirs-tuile" id="tuile-devoirs">
-      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="3" width="22" height="28" rx="4" fill="#fff" stroke="#f0a82e" stroke-width="2.5"/><path d="M11 11h12M11 16h12M11 21h7" fill="none" stroke="#f0a82e" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <div><div class="dt">Devoirs aujourd'hui</div><div class="dv"><span id="t-devoirs">...</span> <span id="t-devoirs-sur">hors quota</span></div></div>
+    <div class="cercles">
+      <button type="button" class="cercle ok" id="cercle-loisirs" aria-label="Loisirs : voir le détail">
+        <span class="c-titre">Loisirs</span>
+        <span class="anneau" id="anneau" role="img" aria-label="Temps de loisirs restant">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="piste" cx="100" cy="100" r="80"/><circle class="arc" id="arc" cx="100" cy="100" r="80" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 100 100)"/></svg>
+          <span class="centre-texte"><span class="grand" id="reste">...</span><span class="etiq">restant</span></span>
+        </span>
+        <span class="c-sous" id="utilise">...</span>
+        <span class="c-voir">Voir le détail &#8250;</span>
+      </button>
+      <button type="button" class="cercle dev ok" id="cercle-devoirs" aria-label="Devoirs : voir le détail">
+        <span class="c-titre">Devoirs</span>
+        <span class="anneau" id="anneau-dev" role="img" aria-label="Temps de devoirs restant">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="piste" cx="100" cy="100" r="80"/><circle class="arc" id="arc-dev" cx="100" cy="100" r="80" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 100 100)"/></svg>
+          <span class="centre-texte"><span class="grand" id="reste-dev">...</span><span class="etiq" id="etiq-dev">restant</span></span>
+        </span>
+        <span class="c-sous" id="utilise-dev">...</span>
+        <span class="c-voir">Voir le détail &#8250;</span>
+      </button>
     </div>
     <div id="appli" class="appli cache"></div>
   </div>
@@ -342,6 +414,37 @@ details[open] summary{margin-bottom:6px}
   </div>
 </div>
 
+<!-- Feuille plein écran d'un cercle : ce qu'il a fait aujourd'hui dans la catégorie -->
+<div id="feuille" class="cache" role="dialog" aria-modal="true" aria-labelledby="f-titre">
+  <div class="f-haut">
+    <button type="button" id="f-ferme" class="second f-fermer" aria-label="Fermer le détail">&#8249; Retour</button>
+    <h2 id="f-titre"></h2>
+  </div>
+  <div class="f-corps">
+    <div class="f-resume" id="f-resume"></div>
+    <div class="petit f-aide" id="f-aide">Touche une ligne pour la changer.</div>
+    <div id="f-liste"></div>
+    <div id="f-interdits"></div>
+    <div class="petit centre" id="f-note"></div>
+  </div>
+  <div id="f-menu" class="cache">
+    <div class="menu-fond" id="menu-fond"></div>
+    <div class="menu-carte" role="group" aria-label="Que faire de cette ligne ?">
+      <div class="m-nom" id="m-nom"></div>
+      <div class="petit" id="m-sous"></div>
+      <div class="m-btns">
+        <div class="m-titre" id="m-titre-int">Interdire</div>
+        <button type="button" id="m-int-jour" class="gros-btn bloquer">Aujourd'hui seulement</button>
+        <button type="button" id="m-int-toujours" class="gros-btn bloquer">Toujours</button>
+        <button type="button" id="m-autoriser" class="gros-btn debloquer cache">Autoriser de nouveau</button>
+        <button type="button" id="m-bascule" class="gros-btn second"></button>
+        <button type="button" id="m-laisser" class="second">Laisser</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="annul" class="cache" role="status"><span id="annul-txt"></span><button type="button" id="annul-btn">Annuler</button></div>
+
 <div id="msg" class="cache" role="status"></div>
 </main>
 
@@ -349,7 +452,7 @@ details[open] summary{margin-bottom:6px}
 (function(){
   "use strict";
 
-  var VERSION_PAGE = "2026-11-29.1";   // doit être identique au contenu de version-page.txt
+  var VERSION_PAGE = "2026-11-29.2";   // doit être identique au contenu de version-page.txt
   var CLE_STOCK = "gaspard-telecommande";
   var SITES_DEFAUT = "inversonslescm1.wordpress.com\nlinstit.com\nlogicieleducatif.fr\nsoutien67.fr\npadlet.com\ndocs.google.com/forms\ndrive.google.com\nles-fondamentaux.fr\nrunmarco.allcancode.com\necoledirecte.com";
   var PAS = 5;                 // pas du compteur d'ajustement (minutes)
@@ -519,7 +622,8 @@ details[open] summary{margin-bottom:6px}
       ["SELECT date, minutes_devoirs FROM jours ORDER BY date DESC LIMIT 14", [], true],
       ["SELECT url, devoirs FROM pc WHERE id=1", [], true],
       ["SELECT sites_devoirs FROM regles WHERE id=1", [], true],
-      ["SELECT minutes_devoirs_max FROM regles WHERE id=1", [], true]   // nouveauté 1.9, optionnelle
+      ["SELECT minutes_devoirs_max FROM regles WHERE id=1", [], true],   // nouveauté 1.9, optionnelle
+      ["SELECT sites_interdits FROM regles WHERE id=1", [], true]        // nouveauté agent 2.0, optionnelle
     ]).then(function(res){
       var r = res[0][0] || [];
       var e = res[1][0] || [];
@@ -536,7 +640,8 @@ details[open] summary{margin-bottom:6px}
         },
         bloque: parseInt(e[0],10) === 1,
         bloquePar: e[1] || "", bloqueLe: e[2] || "",
-        pc:{vu:p[0] || null, session:parseInt(p[1],10) === 1, appli:p[4] || "", titre:p[5] || "", appliLe:p[6] || "", url:"", devoirs:false},
+        interdits: (res[9] && res[9][0]) ? String(res[9][0][0] === null ? "" : res[9][0][0]) : null,   // null = colonne absente
+        pc:{vu:p[0] || null, session:parseInt(p[1],10) === 1, version:p[2] || "", appli:p[4] || "", titre:p[5] || "", appliLe:p[6] || "", url:"", devoirs:false},
         jours:jours,
         journal:res[4],
         sites: (res[7] && res[7][0]) ? String(res[7][0][0] === null ? SITES_DEFAUT : res[7][0][0]) : null   // null = colonne absente ; valeur NULL = liste par défaut de l'agent
@@ -553,6 +658,7 @@ details[open] summary{margin-bottom:6px}
         donnees.pc.devoirs = parseInt(res[6][0][1],10) === 1;
       }
       afficher();
+      if (fe.cat) rendreFeuille();
     }).catch(function(err){
       message("Connexion impossible : " + messageErreur(err));
     }).then(function(){ enCours = false; });
@@ -716,16 +822,9 @@ details[open] summary{margin-bottom:6px}
     var reste = Math.max(0, total - jr.minutes);
 
     // 1. compteurs
-    $("reste").textContent = dur(reste);
-    $("utilise").textContent = jr.minutes + " min utilisées sur " + total + " min";
-    $("tuile-loisirs").className = "tuile " + (reste <= 0 ? "fini" : (reste < 5 ? "alerte" : "ok"));
-    // grand anneau : part du temps qui reste (affichage seulement)
-    var pctReste = total > 0 ? Math.max(0, Math.min(100, Math.round(reste / total * 100))) : 0;
-    $("arc").setAttribute("stroke-dasharray", pctReste + " 100");
-    $("arc").style.display = pctReste > 0 ? "" : "none";
-    $("anneau").setAttribute("aria-label", (100 - pctReste) + " pour cent du temps utilisé");
-    $("t-devoirs").textContent = dur(donnees.devoirsMin);
-    $("t-devoirs-sur").textContent = donnees.devMax === null ? "hors quota" : "sur " + donnees.devMax + " min";
+    var cl = compteurs(now);
+    poserCercle("loisirs", cl.l);
+    poserCercle("dev", cl.d);
     $("qui-moi").textContent = cfg && cfg.who ? cfg.who : "";
 
     // état du PC
@@ -834,6 +933,388 @@ details[open] summary{margin-bottom:6px}
     if (a.titre){
       var t = document.createElement("div"); t.className = "titre"; t.textContent = a.titre;
       box.appendChild(t);
+    }
+  }
+
+  // ---------- Deux cercles : Loisirs et Devoirs
+  function compteurs(now){
+    var jr = donnees.jours[cleJour(now)] || {minutes:0, bonus:0, dev:0};
+    var q = quotaDuJour(now, donnees.regles);
+    var totalL = Math.max(0, q + bonusEffectif(jr.bonus, q, donnees.regles));
+    var resteL = Math.max(0, totalL - jr.minutes);
+    var l = {reste:resteL, total:totalL, used:jr.minutes, avecQuota:true};
+    var usedD = donnees.devoirsMin, maxD = donnees.devMax;
+    var d = {used:usedD, total:maxD === null ? 0 : maxD, avecQuota:maxD !== null};
+    d.reste = d.avecQuota ? Math.max(0, maxD - usedD) : 0;
+    return {l:l, d:d};
+  }
+  function classeCercle(c){
+    if (!c.avecQuota) return "ok";
+    return c.reste <= 0 ? "fini" : (c.reste < 5 ? "alerte" : "ok");
+  }
+  function pctReste(c){ return c.total > 0 ? Math.max(0, Math.min(100, Math.round(c.reste / c.total * 100))) : 0; }
+  function poserCercle(qui, c){
+    var dv = qui === "dev";
+    var cls = classeCercle(c), pct = pctReste(c);
+    var bouton = $(dv ? "cercle-devoirs" : "cercle-loisirs");
+    bouton.className = "cercle" + (dv ? " dev " : " ") + cls;
+    if (dv && !c.avecQuota){
+      $("reste-dev").textContent = dur(c.used);
+      $("etiq-dev").textContent = "aujourd'hui";
+      $("utilise-dev").textContent = "pas de quota";
+      pct = 0;
+    } else {
+      $(dv ? "reste-dev" : "reste").textContent = dur(c.reste);
+      if (dv) $("etiq-dev").textContent = "restant";
+      $(dv ? "utilise-dev" : "utilise").textContent = c.used + " sur " + c.total + " min";
+    }
+    var arc = $(dv ? "arc-dev" : "arc");
+    arc.setAttribute("stroke-dasharray", pct + " 100");
+    arc.style.display = pct > 0 ? "" : "none";
+    $(dv ? "anneau-dev" : "anneau").setAttribute("aria-label", (100 - pct) + " pour cent utilisé");
+  }
+
+  // ---------- Feuille d'un cercle : ce qu'il a fait aujourd'hui, du plus long au plus court
+  // Les minutes viennent des photos de la minute (une photo = une minute), lues SANS la colonne image.
+  var fe = {cat:null, lignes:[], note:"", enCours:false, menu:null, annul:null, tAnnul:null};
+  var SANS_ECRAN = /^(lockapp|shellexperiencehost|startmenuexperiencehost|searchhost|searchapp)$/i;
+
+  function hoteDe(u){
+    var s = String(u || "").trim().toLowerCase();
+    s = s.replace(/^[a-z][a-z0-9+.\-]*:\/\//, "").replace(/^www\./, "");
+    var f = s.search(/[\/?#]/);
+    if (f >= 0) s = s.substring(0, f);
+    return s.replace(/:\d+$/, "");
+  }
+  // Une ligne = un élément, avec suffixe facultatif « |AAAA-MM-JJ » (dernier jour valable : l'élément tombe à minuit)
+  function entreeNorm(e){
+    return String(e || "").split("|")[0].trim().toLowerCase().replace(/^[a-z][a-z0-9+.\-]*:\/\//, "").replace(/^www\./, "").replace(/\/+$/, "");
+  }
+  function lignesDe(t){
+    return String(t || "").split(/[\r\n]+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 0; });
+  }
+  function dateEntree(x){
+    var p = String(x || "").split("|");
+    if (p.length < 2) return null;
+    var d = p[1].trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : "mal";
+  }
+  // Lignes encore valables : sans date, ou date d'aujourd'hui ou après ; date mal formée = ignorée
+  function actives(t){
+    var auj = cleJour(new Date());
+    return lignesDe(t).filter(function(x){
+      var d = dateEntree(x);
+      if (d === "mal" || (d && d < auj)) return false;
+      return entreeNorm(x).length > 0;
+    });
+  }
+  function nettoyerInterdits(t){ return actives(t).join("\n"); }
+  function tableauListe(t){
+    return actives(t).map(entreeNorm).filter(function(x){ return x.length > 0; });
+  }
+  // Même règle que l'agent : un domaine sans chemin correspond à l'hôte et à ses sous-domaines.
+  function correspond(cle, e){
+    if (cle.indexOf("app:") === 0) return cle === e;
+    if (e.indexOf("/") >= 0) return false;
+    return cle === e || (cle.length > e.length && cle.slice(-(e.length + 1)) === "." + e);
+  }
+  function dansListe(cle, txt){
+    var t = tableauListe(txt);
+    for (var i = 0; i < t.length; i++) if (correspond(cle, t[i])) return true;
+    return false;
+  }
+  // Une entrée avec chemin (docs.google.com/forms) range tout le domaine en devoirs si la photo l'était déjà
+  function entreeCheminPourHote(cle, txt){
+    var t = tableauListe(txt);
+    for (var i = 0; i < t.length; i++) if (t[i].indexOf("/") >= 0 && t[i].split("/")[0] === cle) return true;
+    return false;
+  }
+  function estDevoirsSite(o){
+    if (o.type === "appli") return o.flagDev * 2 > o.min;
+    if (donnees.sites === null) return o.flagDev > 0;
+    if (dansListe(o.cle, donnees.sites)) return true;
+    return o.flagDev > 0 && entreeCheminPourHote(o.cle, donnees.sites);
+  }
+  // null = pas interdit ; sinon l'étiquette à afficher
+  function etiqInterdit(cle){
+    if (!donnees || donnees.interdits === null) return null;
+    var L = actives(donnees.interdits);
+    for (var i = 0; i < L.length; i++){
+      if (correspond(cle, entreeNorm(L[i]))) return dateEntree(L[i]) ? "Interdit jusqu'à ce soir" : "Interdit";
+    }
+    return null;
+  }
+  function estInterdit(cle){ return etiqInterdit(cle) !== null; }
+
+  function agreger(lignes){
+    var m = {};
+    lignes.forEach(function(l){
+      var appli = String(l[0] || "").trim(), host = hoteDe(l[1]);
+      if (!host && (!appli || SANS_ECRAN.test(appli))) return;
+      var cle = host ? host : "app:" + appli.toLowerCase();
+      var o = m[cle];
+      if (!o) o = m[cle] = {cle:cle, nom:host ? host : (nomAppli(appli) || appli), type:host ? "site" : "appli", min:0, flagDev:0};
+      o.min++;
+      if (parseInt(l[3], 10) === 1) o.flagDev++;
+    });
+    return Object.keys(m).map(function(k){ m[k].dev = estDevoirsSite(m[k]); return m[k]; });
+  }
+
+  function chargerDetail(){
+    if (!cfg || fe.enCours) return Promise.resolve();
+    fe.enCours = true;
+    var n = new Date();
+    var debut = new Date(n.getFullYear(), n.getMonth(), n.getDate()).toISOString().replace(/\.\d+Z$/, "Z");
+    return sql([["SELECT appli, url, titre, devoirs FROM photos WHERE quand >= ?", [debut], true]]).then(function(res){
+      if (!res[0]){ fe.lignes = null; fe.note = "Le détail n'est pas disponible (table des photos absente)."; }
+      else { fe.lignes = res[0]; fe.note = ""; }
+      rendreFeuille();
+    }).catch(function(err){
+      fe.note = "Détail indisponible : " + messageErreur(err);
+      rendreFeuille();
+    }).then(function(){ fe.enCours = false; });
+  }
+
+  function ouvrirFeuille(cat){
+    if (!donnees) return;
+    fe.cat = cat;
+    fe.lignes = fe.lignes || [];
+    $("feuille").classList.remove("cache");
+    $("f-titre").textContent = cat === "dev" ? "Devoirs" : "Loisirs";
+    rendreFeuille();
+    chargerDetail();
+    try { $("f-ferme").focus(); } catch(e){}
+  }
+  function fermerFeuille(){
+    fe.cat = null;
+    $("feuille").classList.add("cache");
+    fermerMenu();
+  }
+  function ligneEl(o, aut){
+    var b = document.createElement("button");
+    b.setAttribute("type", "button"); b.className = "lig";
+    var l1 = document.createElement("div"); l1.className = "l1";
+    var nom = document.createElement("span"); nom.className = "nom"; nom.textContent = o.nom;
+    l1.appendChild(nom);
+    var etq = etiqInterdit(o.cle);
+    if (etq !== null){
+      var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = etq;
+      l1.appendChild(tg);
+    }
+    var mn = document.createElement("span"); mn.className = "min"; mn.textContent = o.min > 0 ? dur(o.min) : "";
+    l1.appendChild(mn);
+    b.appendChild(l1);
+    var l2 = document.createElement("div"); l2.className = "l2";
+    l2.textContent = o.type === "appli" ? "Application" : "Site";
+    b.appendChild(l2);
+    if (o.min > 0){
+      var br = document.createElement("div"); br.className = "barre";
+      var i = document.createElement("i"); i.style.width = Math.max(4, Math.round(o.min / aut * 100)) + "%";
+      br.appendChild(i); b.appendChild(br);
+    }
+    b.onclick = function(){ ouvrirMenu(o); };
+    return b;
+  }
+  function rendreFeuille(){
+    if (!fe.cat || !donnees) return;
+    var dv = fe.cat === "dev";
+    var cl = compteurs(new Date());
+    var c = dv ? cl.d : cl.l;
+    // résumé : anneau et chiffres
+    var cls = dv && !c.avecQuota ? "ok" : classeCercle(c);
+    var pct = (dv && !c.avecQuota) ? 0 : pctReste(c);
+    var r = $("f-resume");
+    r.className = "f-resume " + (dv ? "dev " : "") + (cls === "ok" && dv ? "" : cls);
+    if (dv && cls === "ok") r.className = "f-resume dev";
+    r.innerHTML = "";
+    var an = document.createElement("span"); an.className = "anneau";
+    an.innerHTML = '<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="piste" cx="100" cy="100" r="80" style="stroke:' + (dv ? "var(--orange-f)" : "var(--vert-f)") + '"/><circle class="arc" cx="100" cy="100" r="80" pathLength="100" stroke-dasharray="' + pct + ' 100" transform="rotate(-90 100 100)"' + (pct > 0 ? "" : ' style="display:none"') + '/></svg>';
+    var ct = document.createElement("span"); ct.className = "centre-texte";
+    var g = document.createElement("span"); g.className = "grand";
+    g.textContent = (dv && !c.avecQuota) ? dur(c.used) : dur(c.reste);
+    var et = document.createElement("span"); et.className = "etiq"; et.textContent = (dv && !c.avecQuota) ? "aujourd'hui" : "restant";
+    ct.appendChild(g); ct.appendChild(et); an.appendChild(ct);
+    var tx = document.createElement("div");
+    var t1 = document.createElement("div"); t1.className = "t1";
+    t1.textContent = c.used + " min utilisées" + (c.avecQuota ? " sur " + c.total : "");
+    var t2 = document.createElement("div"); t2.className = "t2";
+    t2.textContent = dv ? "Devoirs d'aujourd'hui" : "Loisirs d'aujourd'hui";
+    tx.appendChild(t1); tx.appendChild(t2);
+    r.appendChild(an); r.appendChild(tx);
+
+    // liste du jour pour cette catégorie
+    var liste = $("f-liste");
+    liste.innerHTML = "";
+    liste.className = "f-bloc" + (dv ? " dev-liste" : "");
+    var lignes = fe.lignes ? agreger(fe.lignes).filter(function(o){ return o.dev === dv; }) : [];
+    lignes.sort(function(a, b){ return b.min - a.min || (a.nom < b.nom ? -1 : 1); });
+    var aut = lignes.length ? Math.max(1, lignes[0].min) : 1;
+    if (!lignes.length){
+      var v = document.createElement("div"); v.className = "f-vide";
+      v.textContent = fe.lignes === null ? "Détail indisponible." : (dv ? "Aucun site de devoirs ouvert aujourd'hui." : "Aucun site ni application de loisirs aujourd'hui.");
+      liste.appendChild(v);
+    }
+    lignes.forEach(function(o){ liste.appendChild(ligneEl(o, aut)); });
+
+    // interdits en vigueur (Loisirs seulement) : pour les autoriser de nouveau
+    var bi = $("f-interdits");
+    bi.innerHTML = "";
+    if (!dv && donnees.interdits !== null){
+      var t = tableauListe(donnees.interdits);
+      t = t.filter(function(e, i){ return t.indexOf(e) === i; });
+      if (t.length){
+        var h = document.createElement("div"); h.className = "f-sec"; h.textContent = "Interdits sur le PC (" + t.length + ")";
+        bi.appendChild(h);
+        var bloc = document.createElement("div"); bloc.className = "f-bloc";
+        t.forEach(function(e){
+          var app = e.indexOf("app:") === 0;
+          bloc.appendChild(ligneEl({cle:e, nom:app ? (nomAppli(e.substring(4)) || e.substring(4)) : e, type:app ? "appli" : "site", min:0, flagDev:0, dev:false}, 1));
+        });
+        bi.appendChild(bloc);
+      }
+    }
+    $("f-aide").textContent = dv ? "Touche une ligne pour la passer en Loisirs ou l'interdire." : "Touche une ligne pour l'interdire ou la passer en Devoirs.";
+    var note = fe.note;
+    if (!note && donnees.pc.version && parseFloat(donnees.pc.version) < 2) note = "Le PC est en version " + donnees.pc.version + " : les interdictions s'appliqueront après sa mise à jour en 2.0.";
+    var base = "Minutes comptées d'après les photos de la minute.";
+    $("f-note").textContent = note ? note + " " + base : base;
+  }
+
+  // Menu d'une ligne : Interdire / Passer en ... / Laisser
+  function ouvrirMenu(o){
+    fe.menu = o;
+    var inter = estInterdit(o.cle);
+    $("m-nom").textContent = o.nom;
+    $("m-sous").textContent = (o.type === "appli" ? "Application" : "Site") + (o.min > 0 ? " · " + dur(o.min) + " aujourd'hui" : "") + (inter ? " · " + etiqInterdit(o.cle).toLowerCase() : "");
+    $("m-titre-int").classList.toggle("cache", inter);
+    $("m-int-jour").classList.toggle("cache", inter);
+    $("m-int-toujours").classList.toggle("cache", inter);
+    $("m-autoriser").classList.toggle("cache", !inter);
+    var bas = $("m-bascule");
+    if (o.type === "appli" || o.min === 0){
+      bas.classList.add("cache");
+    } else {
+      bas.classList.remove("cache");
+      bas.textContent = o.dev ? "Passer en Loisirs" : "Passer en Devoirs";
+      bas.disabled = donnees.sites === null;
+    }
+    $("f-menu").classList.remove("cache");
+    try { $("m-laisser").focus(); } catch(e){}
+  }
+  function fermerMenu(){ fe.menu = null; $("f-menu").classList.add("cache"); }
+
+  function hhmm(){ return heure(new Date()); }
+  // Retire de la liste toute entrée qui range ce site (l'entrée elle-même ou un domaine parent)
+  function sansSite(txt, cle){
+    return String(txt || "").split(/[\r\n]+/).map(function(x){ return x.trim(); }).filter(function(x){
+      if (!x) return false;
+      var e = entreeNorm(x);
+      return !(correspond(cle, e) || (e.indexOf("/") >= 0 && e.split("/")[0] === cle));
+    }).join("\n");
+  }
+  function avecSite(txt, cle){
+    var t = String(txt || "").split(/[\r\n]+/).map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+    if (!dansListe(cle, txt)) t.push(cle);
+    return t.join("\n");
+  }
+
+  // Les listes se modifient à partir de la version FRAÎCHE de la base (relue juste avant) : seule la ligne touchée change,
+  // un changement fait entre-temps par une autre personne n'est jamais écrasé. Annuler défait aussi cette seule ligne.
+  function lireFraiche(col){
+    return sql([["SELECT " + col + " FROM regles WHERE id=1", [], true]]).then(function(res){
+      var v = res[0] && res[0][0] ? res[0][0][0] : null;
+      if (v === null && col === "sites_devoirs") v = SITES_DEFAUT;
+      return v === null ? "" : String(v);
+    });
+  }
+  function ecrireListe(col, texte, texteJournal){
+    return sql([
+      ["UPDATE regles SET " + col + "=?, maj_le=? WHERE id=1", [texte, isoNow()]],
+      ["INSERT INTO journal(qui, quoi, quand) VALUES(?, ?, ?)", [cfg.who, texteJournal, isoNow()]]
+    ]);
+  }
+  function poserListe(col, val){
+    if (col === "sites_interdits") donnees.interdits = val; else donnees.sites = val;
+  }
+  // calcul(texteFrais) renvoie le nouveau texte. Propose Annuler pendant 12 s.
+  function changerListe(col, calcul, texteJournal, texteAnnul, confirmation){
+    if (!cfg || !donnees) return;
+    var diff = null;
+    var prep = (col === "sites_interdits" && donnees.interdits === null)
+      ? sql([["ALTER TABLE regles ADD COLUMN sites_interdits TEXT", [], true]]) : Promise.resolve();
+    prep.then(function(){ return lireFraiche(col); }).then(function(frais){
+      var base = col === "sites_interdits" ? nettoyerInterdits(frais) : frais;   // les lignes expirées sont nettoyées à l'écriture
+      var apres = calcul(base);
+      var b = lignesDe(base), a = lignesDe(apres);
+      diff = {aj:a.filter(function(x){ return b.indexOf(x) < 0; }), re:b.filter(function(x){ return a.indexOf(x) < 0; })};
+      return ecrireListe(col, apres, texteJournal).then(function(){ return apres; });
+    }).then(function(apres){
+      poserListe(col, apres);
+      afficher(); rendreFeuille();
+      montrerAnnul(confirmation, function(){
+        return lireFraiche(col).then(function(frais){
+          var L = lignesDe(frais).filter(function(x){ return diff.aj.indexOf(x) < 0; });
+          diff.re.forEach(function(x){ if (L.indexOf(x) < 0) L.push(x); });
+          var t = L.join("\n");
+          return ecrireListe(col, t, texteAnnul).then(function(){
+            poserListe(col, t);
+            afficher(); rendreFeuille();
+            message("Annulé.");
+            enCours = false; charger();
+          });
+        });
+      });
+      enCours = false; charger();
+    }).catch(function(err){
+      message("Échec : " + messageErreur(err));
+    });
+  }
+  function montrerAnnul(txt, fn){
+    clearTimeout(fe.tAnnul);
+    fe.annul = fn;
+    $("annul-txt").textContent = txt;
+    $("annul").classList.remove("cache");
+    fe.tAnnul = setTimeout(cacherAnnul, 12000);
+  }
+  function cacherAnnul(){ clearTimeout(fe.tAnnul); fe.annul = null; $("annul").classList.add("cache"); }
+
+  // duree : "jour" (tombe à minuit, suffixe |AAAA-MM-JJ) ou "toujours"
+  function actionInterdire(duree){
+    var o = fe.menu; if (!o) return;
+    var cle = o.cle, nom = o.nom;
+    var jour = duree === "jour";
+    var ligne = cle + (jour ? "|" + cleJour(new Date()) : "");
+    fermerMenu();
+    changerListe("sites_interdits",
+      function(base){ var L = lignesDe(sansSite(base, cle)); L.push(ligne); return L.join("\n"); },
+      nom + " interdit " + (jour ? "aujourd'hui " : "") + "à " + hhmm(),
+      nom + " : interdiction annulée à " + hhmm(),
+      nom + (jour ? " est interdit jusqu'à ce soir." : " est interdit pour toujours.") + " Bloqué sur le PC au prochain passage de l'agent.");
+  }
+  function actionAutoriser(){
+    var o = fe.menu; if (!o) return;
+    var cle = o.cle, nom = o.nom;
+    fermerMenu();
+    changerListe("sites_interdits",
+      function(base){ return sansSite(base, cle); },
+      nom + " autorisé à " + hhmm(),
+      nom + " : interdiction rétablie à " + hhmm(),
+      nom + " est de nouveau autorisé.");
+  }
+  function actionBascule(){
+    var o = fe.menu; if (!o || o.type === "appli" || donnees.sites === null) return;
+    var cle = o.cle, nom = o.nom;
+    fermerMenu();
+    if (o.dev){
+      if (sansSite(donnees.sites, cle) === lignesDe(donnees.sites).join("\n")){
+        message(nom + " n'est pas dans la liste des devoirs : rien à changer.");
+        return;
+      }
+      changerListe("sites_devoirs", function(base){ return sansSite(base, cle); },
+        nom + " passé en Loisirs à " + hhmm(), nom + " : retour en Devoirs à " + hhmm(), nom + " passe en Loisirs.");
+    } else {
+      changerListe("sites_devoirs", function(base){ return avecSite(base, cle); },
+        nom + " passé en Devoirs à " + hhmm(), nom + " : retour en Loisirs à " + hhmm(), nom + " passe en Devoirs.");
     }
   }
 
@@ -1161,13 +1642,24 @@ details[open] summary{margin-bottom:6px}
   function demoIni(){
     var now = new Date();
     var ago = function(ms){ return new Date(Date.now() - ms).toISOString().replace(/\.\d+Z$/, "Z"); };
-    var jours = {}, mins = [22, 20, 20, 17, 25, 20, 14], devs = [0, 30, 45, 20, 0, 15, 25], bon = [0, 0, 10, 0, 0, 0, 0];
+    // Aujourd'hui (dernier jour) : loisirs 14 min = YouTube 7 + Roblox 4 + Minecraft 3 ; devoirs 21 min = ecoledirecte 12 + padlet 5 + linstit 4
+    var jours = {}, mins = [22, 20, 20, 17, 25, 20, 14], devs = [0, 30, 45, 20, 0, 15, 21], bon = [0, 0, 10, 0, 0, 0, 0];
+    var detail = [];
+    var ajoute = function(n, appli, url, dv){ for (var k = 0; k < n; k++) detail.push([appli, url, "", dv]); };
+    ajoute(7, "chrome", "https://www.youtube.com/watch?v=abc", 0);
+    ajoute(4, "RobloxPlayerBeta", "", 0);
+    ajoute(3, "Minecraft.Windows", "", 0);
+    ajoute(12, "chrome", "https://www.ecoledirecte.com/", 1);
+    ajoute(5, "chrome", "https://padlet.com/mur", 1);
+    ajoute(4, "msedge", "https://linstit.com/cm1", 1);
+    ajoute(1, "LockApp", "", 0);
     for (var i = 6; i >= 0; i--){
       var dd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
       jours[cleJour(dd)] = {minutes:mins[6 - i], bonus:bon[6 - i], dev:devs[6 - i]};
     }
     demoEtat = {
-      regles:[20, 20, 20, 2], bloque:0, jours:jours,
+      regles:[20, 20, 20, 2], bloque:0, jours:jours, detail:detail,
+      sites:"padlet.com\nlinstit.com\necoledirecte.com", interdits:"app:robloxplayerbeta|" + cleJour(new Date()) + "\nroblox.com",
       journal:[["Benoît", "15 → 20 min", ago(2 * 3600000)], ["Émilie", "Photo demandée", ago(5 * 3600000)], ["Benoît", "Débloqué", ago(26 * 3600000)]],
       vu:ago(10000), appli:"chrome", titre:"Chats rigolos, compilation - YouTube - Google Chrome", url:"youtube.com/watch", devoirs:0, appli_le:ago(15000),
       imgs:[demoSvg("a", "#b3261e"), demoSvg("b", "#1a73e8"), demoSvg("c", "#188038")]
@@ -1188,11 +1680,16 @@ details[open] summary{margin-bottom:6px}
       else if (/^UPDATE etat SET bloque=0/.test(q)){ E.bloque = 0; out.push([]); }
       else if (/^UPDATE regles SET minutes_devoirs_max/.test(q)){ E.devMax = a[0]; out.push([]); }
       else if (/SELECT minutes_devoirs_max FROM regles/.test(q)) out.push([[E.devMax === undefined ? 30 : E.devMax]]);
-      else if (/FROM regles WHERE id=1/.test(q) && /sites_devoirs/.test(q)) out.push([["padlet.com\nlinstit.com\necoledirecte.com"]]);
+      else if (/^UPDATE regles SET sites_devoirs/.test(q)){ E.sites = a[0]; out.push([]); }
+      else if (/^UPDATE regles SET sites_interdits/.test(q)){ E.interdits = a[0]; out.push([]); }
+      else if (/^ALTER TABLE/.test(q)) out.push([]);
+      else if (/SELECT sites_interdits FROM regles/.test(q)) out.push([[E.interdits]]);
+      else if (/^SELECT appli, url, titre, devoirs FROM photos WHERE quand/.test(q)) out.push(E.detail.slice());
+      else if (/FROM regles WHERE id=1/.test(q) && /sites_devoirs/.test(q)) out.push([[E.sites]]);
       else if (/FROM regles WHERE id=1/.test(q)) out.push([E.regles.slice()]);
       else if (/FROM etat/.test(q)) out.push([[E.bloque, E.bloquePar || null, E.bloqueLe || null]]);
       else if (/SELECT url, devoirs FROM pc/.test(q)) out.push([[E.url, E.devoirs]]);
-      else if (/FROM pc/.test(q)) out.push([[E.vu, 1, "1.6", 14, E.appli, E.titre, E.appli_le]]);
+      else if (/FROM pc/.test(q)) out.push([[E.vu, 1, "2.0", 14, E.appli, E.titre, E.appli_le]]);
       else if (/SELECT date, minutes_devoirs FROM jours/.test(q)) out.push(Object.keys(E.jours).sort().reverse().map(function(k){ return [k, E.jours[k].dev]; }));
       else if (/SELECT date, minutes, bonus_min FROM jours/.test(q)) out.push(Object.keys(E.jours).sort().reverse().map(function(k){ return [k, E.jours[k].minutes, E.jours[k].bonus]; }));
       else if (/FROM journal/.test(q)) out.push(E.journal.slice(0, 10));
@@ -1260,6 +1757,24 @@ details[open] summary{margin-bottom:6px}
     $("d-moins").onclick = function(){ ajusterDev(-1); };
     $("d-plus").onclick = function(){ ajusterDev(1); };
     $("photo-img").onclick = function(){ this.classList.toggle("agrandi"); };
+    $("cercle-loisirs").onclick = function(){ ouvrirFeuille("loisirs"); };
+    $("cercle-devoirs").onclick = function(){ ouvrirFeuille("dev"); };
+    $("f-ferme").onclick = fermerFeuille;
+    $("menu-fond").onclick = fermerMenu;
+    $("m-laisser").onclick = fermerMenu;
+    $("m-int-jour").onclick = function(){ actionInterdire("jour"); };
+    $("m-int-toujours").onclick = function(){ actionInterdire("toujours"); };
+    $("m-autoriser").onclick = actionAutoriser;
+    $("m-bascule").onclick = actionBascule;
+    $("annul-btn").onclick = function(){
+      var f = fe.annul; cacherAnnul();
+      if (f) f().catch(function(err){ message("Échec de l'annulation : " + messageErreur(err)); });
+    };
+    setInterval(function(){ if (!document.hidden && fe.cat) chargerDetail(); }, 60000);
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape" || !fe.cat || visuOuverte()) return;
+      if (fe.menu) fermerMenu(); else fermerFeuille();
+    });
     setInterval(function(){ if (!document.hidden) afficherAppli(); }, 5000);
     // Photo de la minute : on ne regarde que le MAX(quand), l'image n'est téléchargée que si elle a changé ; rien quand la page est cachée
     setInterval(function(){ if (!document.hidden) verifierPhoto(); }, 60000);
@@ -1310,6 +1825,14 @@ details[open] summary{margin-bottom:6px}
     if (DEMO){
       cfg = {u:"demo", k:"demo", who:"Benoît"};   // jamais écrit dans le stockage, jamais envoyé
       montrerPrincipal();
+      // Démo seulement : ?demo=1&ouvrir=loisirs|dev|menu ouvre la feuille (pour les captures)
+      var om = /[?&]ouvrir=(loisirs|dev|menu|autoriser)(?:&|#|$)/.exec(String(location.search || ""));
+      if (om) setTimeout(function(){
+        ouvrirFeuille(om[1] === "dev" ? "dev" : "loisirs");
+        $("feuille").style.animation = "none";
+        if (om[1] === "menu") setTimeout(function(){ var b = document.querySelector("#f-liste .lig"); if (b) b.click(); }, 300);
+        if (om[1] === "autoriser") setTimeout(function(){ var b = document.querySelectorAll("#f-liste .lig")[1]; if (b) b.click(); }, 300);
+      }, 500);
       return;
     }
     verifierVersion();
